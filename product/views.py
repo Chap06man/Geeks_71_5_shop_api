@@ -1,4 +1,3 @@
-
 from product.models import *
 from rest_framework.response import Response 
 from rest_framework import status
@@ -23,7 +22,7 @@ def api_categories_detail_view(request, id):
     return Response(data=data)
 
 @api_view(['GET'])
-def api_product_list_view(rewuest):
+def api_product_list_view(request):
     product = Product.objects.all()
     data = ProductListSerializer(product, many=True).data
 
@@ -41,7 +40,7 @@ def api_product_detail_view(request, id):
 @api_view(['GET'])
 def api_rewiews_list_view(request):
     rewiew = Rewiew.objects.all()
-    data = RewiewstListSerializer(rewiew, many=True).data
+    data = RewiewsListSerializer(rewiew, many=True).data
 
     return Response(status=status.HTTP_200_OK,data=data)
 
@@ -53,3 +52,10 @@ def api_rewiews_detail_view(request, id):
         return Response(status=status.HTTP_404_NOT_FOUND)
     data = RewiewsDetailSerializer(rewiew, many=False).data
     return Response(data=data)
+
+@api_view(['GET'])
+def api_product_reviews_list_view(request):
+
+    products = Product.objects.all()
+    data = ProductReviewsSerializer(products, many=True).data
+    return Response(status=status.HTTP_200_OK,data=data)

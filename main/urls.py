@@ -22,7 +22,8 @@ from product.views import (
     api_product_list_view,
     api_product_detail_view,
     api_rewiews_list_view,
-    api_rewiews_detail_view
+    api_rewiews_detail_view,
+    api_product_reviews_list_view,
 )
 
 urlpatterns = [
@@ -36,5 +37,7 @@ urlpatterns = [
     path('api/v1/products/<int:id>/',api_product_detail_view),
 
     path('api/v1/reviews/',api_rewiews_list_view),
-    path('api/v1/rewiews/<int:id>/',api_rewiews_detail_view)
+    path('api/v1/rewiews/<int:id>/',api_rewiews_detail_view),
+    #2
+    path('api/v1/products/reviews/',api_product_reviews_list_view),
 ]
